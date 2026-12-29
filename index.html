@@ -31,7 +31,6 @@ button:hover{background:#2b1613}button:focus-visible{outline:2px solid #ff9dab;o
  #scene{background:linear-gradient(118deg,transparent 12%,#d9935020 17%,transparent 24%,transparent 29%,#d9935026 35%,transparent 45%),radial-gradient(55% 75% at 30% 45%,#3a2310 0,#1a0f07 55%,#050302 100%)}
 }
 @media(orientation:landscape) and (min-height:600px){#letter .to{font-size:44px}#letter p{font-size:20px;margin-bottom:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -55,14 +54,15 @@ const GIFT = {
   from: "สู้ ๆ นะ คนเก่งของเค้า แบร่ ~ :P",
   read: 1.5,             // เวลาให้อ่านตัวหนังสือก่อนกลายเป็นดอกไม้ (วินาที)
   seconds: 4.5,          // เวลาที่ช่อดอกไม้ใช้ก่อตัว (วินาที)
-  spin: 28               // เวลาที่ช่อดอกไม้หมุนครบหนึ่งรอบ (วินาที)
+  spin: 28,               // เวลาที่ช่อดอกไม้หมุนครบหนึ่งรอบ (วินาที)
+  animate: true          // เล่นแอนิเมชันเสมอ แม้มือถือเปิดโหมดลดการเคลื่อนไหว
 };
 /* ================================================ */
 </script>
 <script>
 {
 const $=i=>document.getElementById(i), {sin,cos,PI,abs,min,max,hypot,random,floor}=Math;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=!GIFT.animate;
 const clamp=(x,a=0,b=1)=>min(b,max(a,x)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
